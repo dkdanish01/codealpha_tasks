@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Social App - Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: white; padding: 20px 40px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 300px; text-align: center; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #1877f2; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #166fe5; }
+        .toggle-text { margin-top: 15px; font-size: 14px; color: #555; cursor: pointer; }
+        .toggle-text span { color: #1877f2; text-decoration: underline; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>   
+
+    <div class="container" id="login-container">
+        <h2>Login</h2>
+        <input type="email" id="login-email" placeholder="Email Address" required>
+        <input type="password" id="login-password" placeholder="Password" required>
+        <button onclick="loginUser()">Login</button>
+        <p class="toggle-text" onclick="toggleForms()">Account nahi hai? <span>Register karein</span></p>
+    </div>
+
+    <div class="container hidden" id="register-container">
+        <h2>Create Account</h2>
+        <input type="text" id="reg-username" placeholder="Username" required>
+        <input type="email" id="reg-email" placeholder="Email Address" required>
+        <input type="password" id="reg-password" placeholder="Password" required>
+        <button onclick="registerUser()">Register</button>
+        <p class="toggle-text" onclick="toggleForms()">Pehle se account hai? <span>Login karein</span></p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

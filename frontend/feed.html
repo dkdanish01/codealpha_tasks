@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Social App - Feed</title>
+    <style>
+        /* Modern Google Font Import */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #eef2f6; 
+            margin: 0; 
+            color: #333;
+        }
+
+        /* Stylish Navbar */
+        .navbar { 
+            background: linear-gradient(135deg, #1877f2, #0056d2); 
+            padding: 15px 30px; 
+            color: white; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container { 
+            max-width: 650px; 
+            margin: 30px auto; 
+            padding: 0 15px;
+        }
+
+        /* Modern Cards with Soft Shadows */
+        .create-post, .post-card { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 12px; 
+            margin-bottom: 25px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04); 
+            border: 1px solid #f0f0f0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+        }
+
+        /* Smooth Textarea */
+        textarea { 
+            width: 100%; 
+            padding: 15px; 
+            margin-bottom: 10px; 
+            border: 1px solid #e1e5eb; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            resize: none; 
+            font-family: inherit;
+            background-color: #f8f9fa;
+            transition: border-color 0.3s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #1877f2;
+            background-color: #fff;
+        }
+
+        /* Premium Buttons */
+        button { 
+            padding: 10px 20px; 
+            background-color: #1877f2; 
+            color: white; 
+            border: none; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        button:hover { 
+            background-color: #166fe5; 
+            transform: scale(1.02);
+        }
+
+        .action-btn { 
+            background: #f0f2f5; 
+            color: #444; 
+            width: 100%; 
+            margin-top: 5px; 
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .action-btn:hover { 
+            background: #e4e6eb; 
+        }
+
+        .logout-btn { 
+            background: #ff4757; 
+        }
+        
+        .logout-btn:hover { 
+            background: #ff6b81; 
+        }
+
+        /* Post Typography Setup */
+        .post-author { 
+            font-size: 13px; 
+            color: #666; 
+            margin-bottom: 12px; 
+            display: flex; 
+            align-items: center; 
+        }
+        
+        .post-content { 
+            font-size: 16px; 
+            line-height: 1.5; 
+            margin-bottom: 15px; 
+            color: #1c1e21;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <h2 style="margin: 0;">Mini Social</h2>
+        <div>
+            <span id="user-display" style="margin-right: 15px; font-weight: bold;"></span>
+            <a href="profile.html" style="color: white; font-weight: bold; text-decoration: none; margin-right: 15px;">👤 My Profile</a>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="create-post">
+            <textarea id="post-content" rows="3" placeholder="Aapke mann mein kya hai?"></textarea>
+            <button onclick="createPost()">Post Karein</button>
+        </div>
+
+        <div id="feed-container">
+            </div>
+    </div>
+
+    <script src="feed.js"></script>
+</body>
+</html>
